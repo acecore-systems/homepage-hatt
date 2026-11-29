@@ -1,7 +1,19 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
+import { load as parseYaml } from 'js-yaml'
 
 import { initCms } from '../public/admin/init.js'
+
+test('CMSログアウト完了画面からAcecore Accountの管理画面入口に戻れる', async () => {
+  const admin = new URL('../public/admin/', import.meta.url)
+  const config = parseYaml(await readFile(new URL('config.yml', admin), 'utf8'))
+  assert.equal(config.logout_redirect_url, '/admin/signed-out/')
+
+  const page = await readFile(new URL('signed-out/index.html', admin), 'utf8')
+  assert.match(page, /<a href="\/admin\/">Acecore Account でログイン<\/a>/)
+  assert.doesNotMatch(page, /<(?:input|script)\b/i)
+})
 
 function createElement(tagName) {
   return {
