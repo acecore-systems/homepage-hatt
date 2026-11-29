@@ -10,6 +10,7 @@ backend:
     - token
   include_credentials: true
 
+logout_redirect_url: /admin/signed-out/
 media_folder: public/uploads/hatt
 public_folder: /uploads/hatt
 
