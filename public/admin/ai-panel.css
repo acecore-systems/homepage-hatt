@@ -176,7 +176,6 @@
 }
 
 .cms-ai-conversation-select,
-.cms-ai-form select,
 .cms-ai-form textarea {
   box-sizing: border-box;
   width: 100%;
@@ -339,7 +338,6 @@
 }
 
 .cms-ai-conversation-select:focus,
-.cms-ai-form select:focus,
 .cms-ai-form textarea:focus,
 .cms-ai-new-conversation:focus-visible,
 .cms-ai-form__submit:focus-visible {
@@ -348,10 +346,8 @@
 }
 
 .cms-ai-form__actions {
-  display: grid;
-  grid-template-columns: minmax(7.5rem, 0.65fr) 1fr;
-  align-items: end;
-  gap: 0.625rem;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .cms-ai-form__hint,
@@ -388,15 +384,13 @@
 }
 
 .cms-ai-form__submit:disabled,
-.cms-ai-form textarea:disabled,
-.cms-ai-form select:disabled {
+.cms-ai-form textarea:disabled {
   cursor: wait;
   opacity: 0.62;
 }
 
 @media (max-width: 40rem) {
   .cms-ai-conversation-select,
-  .cms-ai-form select,
   .cms-ai-form textarea,
   .cms-ai-image-input {
     font-size: 1rem;
