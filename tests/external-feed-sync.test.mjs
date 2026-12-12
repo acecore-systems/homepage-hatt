@@ -31,7 +31,7 @@ test('同期workflowは対象を選び、部分成功の公開後も取得失敗
   const steps = workflow.jobs.sync.steps
   const external = steps.find((step) => step.id === 'external')
   const booth = steps.find((step) => step.id === 'booth')
-  const report = steps.find((step) => step.name === 'Report feed failures')
+  const { publish, report, sync, validate } = workflow.jobs
   const evaluate = (expression, context) =>
     runInNewContext(expression.replace(/^\$\{\{\s*|\s*\}\}$/g, ''), context, {
       timeout: 1000,
@@ -49,10 +49,33 @@ test('同期workflowは対象を選び、部分成功の公開後も取得失敗
   }
   assert.equal(external['continue-on-error'], true)
   assert.equal(booth['continue-on-error'], true)
-  assert.ok(
-    steps.indexOf(report) >
-      steps.findIndex((step) => step.name === 'Merge the verified snapshot'),
-  )
+  assert.deepEqual(report.needs, ['sync', 'publish'])
+  assert.deepEqual(publish.needs, ['sync', 'validate'])
+  assert.deepEqual(validate.permissions, { contents: 'read' })
+  assert.equal(publish.permissions.statuses, 'write')
+  assert.match(publish.steps[0].run, /--match-head-commit "\$SYNC_SHA"/)
+  assert.match(publish.steps[0].run, /-f context='Build and Format'/)
+  for (const [result, verified, canPublish] of [
+    ['success', 'false', true],
+    ['failure', 'false', false],
+    ['skipped', 'false', false],
+    ['skipped', 'true', true],
+    ['failure', 'true', false],
+  ]) {
+    assert.equal(
+      evaluate(publish.if, {
+        cancelled: () => false,
+        needs: {
+          sync: {
+            result: 'success',
+            outputs: { sha: 'a'.repeat(40), verified },
+          },
+          validate: { result },
+        },
+      }),
+      canPublish,
+    )
+  }
   for (const [externalOutcome, boothOutcome, expected] of [
     ['failure', 'skipped', true],
     ['success', 'failure', true],
@@ -61,18 +84,21 @@ test('同期workflowは対象を選び、部分成功の公開後も取得失敗
     ['success', 'skipped', false],
     ['skipped', 'success', false],
   ]) {
+    const fetchFailed = evaluate(sync.outputs.fetch_failed, {
+      steps: {
+        external: { outcome: externalOutcome },
+        booth: { outcome: boothOutcome },
+      },
+    })
     assert.equal(
       evaluate(report.if, {
         cancelled: () => false,
-        steps: {
-          external: { outcome: externalOutcome },
-          booth: { outcome: boothOutcome },
-        },
+        needs: { sync: { outputs: { fetch_failed: String(fetchFailed) } } },
       }),
       expected,
     )
   }
-  assert.match(report.run, /exit 1/)
+  assert.match(report.steps[0].run, /exit 1/)
 })
 
 test('YouTubeの404・500・429から再試行で回復する', async () => {
