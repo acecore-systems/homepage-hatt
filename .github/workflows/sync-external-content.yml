@@ -6,10 +6,7 @@ on:
     - cron: '47 3 * * *'
   workflow_dispatch:
 
-permissions:
-  actions: write
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: external-content-sync
@@ -18,10 +15,20 @@ concurrency:
 jobs:
   sync:
     name: 外部コンテンツを同期
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: read
     env:
       SYNC_BRANCH: automation/external-content-sync
+    outputs:
+      sha: ${{ steps.candidate.outputs.sha }}
+      number: ${{ steps.pull_request.outputs.number }}
+      verified: ${{ steps.pull_request.outputs.verified }}
+      fetch_failed: ${{ steps.external.outcome == 'failure' || steps.booth.outcome == 'failure' }}
 
     steps:
       - name: Check out main
@@ -29,6 +36,42 @@ jobs:
         with:
           fetch-depth: 0
           ref: main
+
+      - name: Recover the pending snapshot
+        id: pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          pr_number="$(
+            gh pr list --repo "$GITHUB_REPOSITORY" \
+              --base main --head "$SYNC_BRANCH" --state open \
+              --json number,isCrossRepository \
+              --jq 'map(select(.isCrossRepository == false))[0].number // empty'
+          )"
+          echo "number=$pr_number" >> "$GITHUB_OUTPUT"
+
+          branch_ref="refs/heads/$SYNC_BRANCH"
+          remote_sha="$(git ls-remote origin "$branch_ref" | cut -f1)"
+          echo "remote_sha=$remote_sha" >> "$GITHUB_OUTPUT"
+          [[ -n "$pr_number" && -n "$remote_sha" ]] || exit 0
+
+          git fetch origin "$branch_ref"
+          [[ "$(git rev-parse FETCH_HEAD)" == "$remote_sha" ]]
+          read -r head parent extra <<< "$(git rev-list --parents -n 1 "$remote_sha")"
+          [[ -n "$parent" && -z "$extra" ]]
+          git merge-base --is-ancestor "$parent" HEAD
+
+          # Keep pending data for feeds outside this schedule or temporarily unavailable.
+          # Current main takes precedence if it already changed the same file.
+          for file in src/data/external/{novels,youtube-videos,booth-products}.json; do
+            if git diff --quiet "$parent" HEAD -- "$file" &&
+              git diff --quiet --diff-filter=ADRTUXB "$parent" "$head" -- "$file"; then
+              git restore --source="$head" -- "$file"
+            fi
+          done
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -51,165 +94,165 @@ jobs:
         continue-on-error: true
         run: npm run sync:booth
 
-      - name: Detect content changes
-        id: diff
-        shell: bash
-        run: |
-          if git diff --quiet -- \
-            src/data/external/novels.json \
-            src/data/external/youtube-videos.json \
-            src/data/external/booth-products.json; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Commit and push the snapshot branch
-        if: steps.diff.outputs.changed == 'true'
-        id: commit
+      - name: Prepare the snapshot commit
+        id: candidate
+        env:
+          PREVIOUS_PR: ${{ steps.pending.outputs.number }}
+          REMOTE_SHA: ${{ steps.pending.outputs.remote_sha }}
         shell: bash
         run: |
           set -euo pipefail
+
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process'
+          import { readFileSync } from 'node:fs'
+          import { hasMeaningfulChanges } from './scripts/sync-external-feeds.mjs'
+
+          for (const name of ['novels', 'youtube-videos', 'booth-products']) {
+            const file = 'src/data/external/' + name + '.json'
+            const published = execFileSync('git', ['show', 'HEAD:' + file], { encoding: 'utf8' })
+            const candidate = readFileSync(file, 'utf8')
+            if (!hasMeaningfulChanges(JSON.parse(published), JSON.parse(candidate))) {
+              execFileSync('git', ['restore', '--', file])
+            }
+          }
+          NODE
+
+          git add src/data/external/{novels,youtube-videos,booth-products}.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+
+          base_sha="$(git rev-parse HEAD)"
+          tree_sha="$(git write-tree)"
+          if [[ -n "$PREVIOUS_PR" && -n "$REMOTE_SHA" ]] &&
+            [[ "$base_sha" == "$(git rev-parse "$REMOTE_SHA^")" ]] &&
+            [[ "$tree_sha" == "$(git rev-parse "$REMOTE_SHA^{tree}")" ]]; then
+            echo "sha=$REMOTE_SHA" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add \
-            src/data/external/novels.json \
-            src/data/external/youtube-videos.json \
-            src/data/external/booth-products.json
           git commit -m "[CF-Pages-Skip] 外部コンテンツを同期"
 
-          sync_sha="$(git rev-parse HEAD)"
-          remote_ref="refs/remotes/origin/${SYNC_BRANCH}"
-          git fetch origin \
-            "+refs/heads/${SYNC_BRANCH}:${remote_ref}" || true
+          branch_ref="refs/heads/$SYNC_BRANCH"
+          git push --force-with-lease="$branch_ref:$REMOTE_SHA" origin "HEAD:$branch_ref"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-          if git show-ref --verify --quiet "$remote_ref"; then
-            remote_sha="$(git rev-parse "$remote_ref")"
-            git push \
-              --force-with-lease="refs/heads/${SYNC_BRANCH}:${remote_sha}" \
-              origin \
-              "HEAD:refs/heads/${SYNC_BRANCH}"
-          else
-            git push origin "HEAD:refs/heads/${SYNC_BRANCH}"
-          fi
-
-          echo "sha=${sync_sha}" >> "$GITHUB_OUTPUT"
-
-      - name: Create or update the sync pull request
-        if: steps.diff.outputs.changed == 'true'
+      - name: Open or reuse the snapshot pull request
+        if: steps.candidate.outputs.sha != ''
         id: pull_request
         env:
           GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.pending.outputs.number }}
+          SYNC_SHA: ${{ steps.candidate.outputs.sha }}
         shell: bash
         run: |
           set -euo pipefail
 
-          pr_number="$(
-            gh pr list \
-              --repo "$GITHUB_REPOSITORY" \
-              --base main \
-              --head "$SYNC_BRANCH" \
-              --state open \
-              --json number \
-              --jq '.[0].number // empty'
-          )"
-
-          if [[ -z "$pr_number" ]]; then
-            pr_body="$(printf '%s\n' \
-              '関連 Issue: なし' \
-              '' \
-              '## 概要' \
-              '' \
-              '- 小説家になろう、YouTube、BOOTHの静的スナップショットを更新します。' \
-              '- 外部コンテンツ定期同期workflowによる自動PRです。' \
-              '' \
-              '## 確認' \
-              '' \
-              '- Build and Formatを明示起動し、合格後に自動マージします。' \
-              '' \
-              '## 補足' \
-              '' \
-              '- 取得時刻だけの変化ではPRを作成しません。' \
-              '- BOOTHは1日1回、公開リストと商品画像を同期します。' \
-              '- 同期branchのPagesプレビューを省き、mainへのマージ後だけ本番ビルドします。')"
-
+          if [[ -z "$PR_NUMBER" ]]; then
             pr_url="$(
-              gh pr create \
-                --repo "$GITHUB_REPOSITORY" \
-                --base main \
-                --head "$SYNC_BRANCH" \
-                --title "外部コンテンツを定期同期" \
-                --body "$pr_body"
+              gh pr create --repo "$GITHUB_REPOSITORY" \
+                --base main --head "$SYNC_BRANCH" --title "外部コンテンツを定期同期" \
+                --body "$(printf '%s\n' \
+                  '関連 Issue: なし' \
+                  '' \
+                  '## 概要' \
+                  '' \
+                  '- 小説家になろう、YouTube、BOOTHの静的スナップショットを更新します。' \
+                  '' \
+                  '## 確認' \
+                  '' \
+                  '- 対象コミットでBuild and Formatが合格した後にマージします。' \
+                  '' \
+                  '## 補足' \
+                  '' \
+                  '- 取得時刻だけでは更新しません。BOOTHは1日1回同期します。')"
             )"
-            pr_number="$(
-              gh pr view "$pr_url" \
-                --repo "$GITHUB_REPOSITORY" \
-                --json number \
-                --jq '.number'
-            )"
+            PR_NUMBER="$(gh pr view "$pr_url" --repo "$GITHUB_REPOSITORY" --json number --jq '.number')"
           fi
+          echo "number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
 
-          echo "number=${pr_number}" >> "$GITHUB_OUTPUT"
+          verified="$(
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$SYNC_SHA/statuses" |
+              jq -r --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/" \
+                'flatten | map(select(.context == "Build and Format"))[0] |
+                  .state == "success" and .creator.login == "github-actions[bot]" and
+                  .description == "Build and Format passed for this snapshot" and
+                  ((.target_url // "") | startswith($url))'
+          )"
+          echo "verified=$verified" >> "$GITHUB_OUTPUT"
 
-      # Event-triggered checks for pull requests created with GITHUB_TOKEN can
-      # require approval, so dispatch the required CI check explicitly.
-      - name: Run and wait for the required CI check
-        if: steps.diff.outputs.changed == 'true'
+  validate:
+    name: 同期候補を検証
+    needs: sync
+    if: needs.sync.outputs.sha != '' && needs.sync.outputs.verified != 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      snapshot_sha: ${{ needs.sync.outputs.sha }}
+
+  publish:
+    name: 検証済みの同期候補を公開
+    needs: [sync, validate]
+    if: >-
+      !cancelled() && needs.sync.result == 'success' && needs.sync.outputs.sha != '' &&
+      (needs.validate.result == 'success' ||
+      (needs.validate.result == 'skipped' && needs.sync.outputs.verified == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: write
+    steps:
+      - name: Report validation and merge the verified snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-          SYNC_SHA: ${{ steps.commit.outputs.sha }}
+          SYNC_SHA: ${{ needs.sync.outputs.sha }}
+          PR_NUMBER: ${{ needs.sync.outputs.number }}
+          VERIFIED: ${{ needs.sync.outputs.verified }}
         shell: bash
         run: |
           set -euo pipefail
 
-          gh workflow run ci.yml \
-            --repo "$GITHUB_REPOSITORY" \
-            --ref "$SYNC_BRANCH"
+          [[ "$SYNC_SHA" =~ ^[a-f0-9]{40}$ && "$PR_NUMBER" =~ ^[0-9]+$ ]]
+          current_sha="$(
+            gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+              --json baseRefName,headRefName,headRefOid,isCrossRepository,state \
+              --jq 'select(.state == "OPEN" and .baseRefName == "main" and
+                .headRefName == "automation/external-content-sync" and
+                .isCrossRepository == false) | .headRefOid'
+          )"
+          [[ "$current_sha" == "$SYNC_SHA" ]]
 
-          ci_run_id=""
-          for _ in $(seq 1 30); do
-            ci_run_id="$(
-              gh run list \
-                --repo "$GITHUB_REPOSITORY" \
-                --workflow ci.yml \
-                --branch "$SYNC_BRANCH" \
-                --commit "$SYNC_SHA" \
-                --event workflow_dispatch \
-                --limit 1 \
-                --json databaseId \
-                --jq '.[0].databaseId // empty'
-            )"
-            [[ -n "$ci_run_id" ]] && break
-            sleep 2
-          done
-
-          if [[ -z "$ci_run_id" ]]; then
-            echo "Dispatched CI run was not found." >&2
-            exit 1
+          # GitHub rulesets accept commit statuses. Job checks from a manual
+          # dispatch do not satisfy the protected PR's required status check.
+          if [[ "$VERIFIED" != 'true' ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$SYNC_SHA" \
+              -f context='Build and Format' \
+              -f state=success \
+              -f description='Build and Format passed for this snapshot' \
+              -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+              --silent
           fi
 
-          gh run watch "$ci_run_id" \
-            --repo "$GITHUB_REPOSITORY" \
-            --exit-status
-
-      - name: Merge the verified snapshot
-        if: steps.diff.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ steps.pull_request.outputs.number }}
-          SYNC_SHA: ${{ steps.commit.outputs.sha }}
-        shell: bash
-        run: |
           gh pr merge "$PR_NUMBER" \
             --repo "$GITHUB_REPOSITORY" \
             --squash \
             --subject "外部コンテンツを同期" \
             --match-head-commit "$SYNC_SHA"
 
-      # Publish successful feeds first, but never hide an exhausted fetch failure.
+  report:
+    name: 外部フィードの取得失敗を報告
+    needs: [sync, publish]
+    if: ${{ !cancelled() && needs.sync.outputs.fetch_failed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
       - name: Report feed failures
-        if: ${{ !cancelled() && (steps.external.outcome == 'failure' || steps.booth.outcome == 'failure') }}
         run: |
           echo '::error::一部の外部フィードの同期に失敗しました。取得ログを確認してください。'
           exit 1

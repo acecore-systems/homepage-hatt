@@ -12,6 +12,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      snapshot_sha:
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -24,7 +29,17 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.snapshot_sha || github.sha }}
+          persist-credentials: false
 
+      - name: Verify snapshot commit
+        if: inputs.snapshot_sha != ''
+        env:
+          SNAPSHOT_SHA: ${{ inputs.snapshot_sha }}
+        shell: bash
+        run: |
+          [[ "$SNAPSHOT_SHA" =~ ^[a-f0-9]{40}$ && "$(git rev-parse HEAD)" == "$SNAPSHOT_SHA" ]]
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
