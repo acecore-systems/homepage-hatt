@@ -805,19 +805,43 @@ export async function ensureStockRows(db: D1Database) {
 
 export async function cleanupExpiredReservations(db: D1Database) {
   const now = new Date().toISOString()
-  const rows = await db
+  const hasExpired = await db
     .prepare(
-      `SELECT id, product_slug, quantity
-       FROM shop_stock_reservations
-       WHERE status = 'active' AND expires_at <= ?
-       LIMIT 100`,
+      `SELECT 1 FROM shop_stock_reservations
+       WHERE status = 'active' AND expires_at <= ? LIMIT 1`,
     )
     .bind(now)
-    .all<{ id: string; product_slug: string; quantity: number }>()
+    .first()
+  if (!hasExpired) return
 
-  for (const row of rows.results ?? []) {
-    await releaseReservation(db, row.id, row.product_slug, row.quantity)
-  }
+  const expired = `SELECT id, product_slug, quantity
+    FROM shop_stock_reservations
+    WHERE status = 'active' AND expires_at <= ?1
+    ORDER BY expires_at, rowid LIMIT 100`
+  // The batch is atomic and only its second statement changes the reservation
+  // set. Both statements therefore use the same bounded, deterministic set.
+  await db.batch([
+    db
+      .prepare(
+        `WITH expired AS MATERIALIZED (${expired}), quantities AS MATERIALIZED (
+           SELECT product_slug, SUM(quantity) AS quantity
+           FROM expired GROUP BY product_slug
+         )
+         UPDATE shop_stock
+         SET reserved = MAX(reserved - (
+           SELECT quantity FROM quantities WHERE quantities.product_slug = shop_stock.product_slug
+         ), 0), updated_at = ?2
+         WHERE product_slug IN (SELECT product_slug FROM quantities)`,
+      )
+      .bind(now, now),
+    db
+      .prepare(
+        `WITH expired AS MATERIALIZED (${expired})
+         UPDATE shop_stock_reservations SET status = 'released'
+         WHERE id IN (SELECT id FROM expired)`,
+      )
+      .bind(now),
+  ])
 }
 
 async function releaseReservation(
@@ -832,9 +856,12 @@ async function releaseReservation(
       .prepare(
         `UPDATE shop_stock
          SET reserved = MAX(reserved - ?, 0), updated_at = ?
-         WHERE product_slug = ?`,
+         WHERE product_slug = ?
+           AND EXISTS (
+             SELECT 1 FROM shop_stock_reservations WHERE id = ? AND status = 'active'
+           )`,
       )
-      .bind(quantity, now, productSlug),
+      .bind(quantity, now, productSlug, id),
     db
       .prepare(
         `UPDATE shop_stock_reservations
