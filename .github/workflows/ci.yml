@@ -21,6 +21,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  # A called workflow inherits its caller's event. Keep snapshot validation independent.
+  group: >-
+    ci-${{ github.event_name == 'pull_request' && !inputs.snapshot_sha &&
+    format('pr-{0}', github.event.pull_request.number) ||
+    format('run-{0}-{1}', github.run_id, inputs.snapshot_sha || github.event_name) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && !inputs.snapshot_sha }}
+
 jobs:
   build:
     name: Build and Format
