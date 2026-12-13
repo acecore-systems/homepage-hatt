@@ -1,0 +1,385 @@
+/*! Acecore Design System 0.2.0 | generated | do not edit */
+@import "@fontsource-variable/noto-sans-jp/index.css";
+/*!
+Google Inc.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+/*!
+MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MIT License
+
+Copyright (c) 2020 Pouya Saadeghi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer ace-components{@layer daisyui.l1.l2.l3{:where(:where(.primary-button)){width:unset}:where(.primary-button){--ace-size:calc(var(--size-field,.25rem) * 10);--ace-btn-p:1rem;--ace-btn-fg:var(--color-base-content);cursor:pointer;text-align:center;vertical-align:middle;outline-offset:2px;webkit-user-select:none;-webkit-user-select:none;user-select:none;border-width:var(--border);touch-action:manipulation;--ace-btn-bg:var(--ace-btn-color,var(--color-base-200));--ace-btn-border:var(--ace-btn-color,var(--color-base-200));border-start-start-radius:var(--ace-join-ss,var(--radius-field));border-start-end-radius:var(--ace-join-se,var(--radius-field));border-end-end-radius:var(--ace-join-ee,var(--radius-field));border-end-start-radius:var(--ace-join-es,var(--radius-field));flex-wrap:nowrap;flex-shrink:0;justify-content:center;align-items:center;gap:.375rem;font-weight:600;transition-property:color,background-color,border-color,box-shadow,transform;transition-duration:.2s;transition-timing-function:cubic-bezier(0,0,.2,1);display:inline-flex}@supports (color:color-mix(in lab, red, red)){:where(.primary-button){--ace-btn-border:color-mix(in oklab, var(--ace-btn-color,var(--color-base-200)), #000 calc(var(--depth) * 5%))}}:where(.primary-button){--ace-btn-soft-bg:initial;--ace-btn-shadow:0 3px 2px -2px var(--ace-btn-bg), 0 4px 3px -2px var(--ace-btn-bg)}@supports (color:color-mix(in lab, red, red)){:where(.primary-button){--ace-btn-shadow:0 3px 2px -2px color-mix(in oklab, var(--ace-btn-bg) calc(var(--depth) * 30%), #0000), 0 4px 3px -2px color-mix(in oklab, var(--ace-btn-bg) calc(var(--depth) * 30%), #0000)}}:where(.primary-button){--ace-btn-inset:0 .5px 0 .5px oklch(100% 0 0 / calc(var(--depth) * 6%));height:var(--ace-size);padding-inline:var(--ace-btn-p);font-size:var(--ace-fontsize,.875rem);background-color:var(--ace-btn-bg);color:var(--ace-btn-fg);border-color:var(--ace-btn-border);border-style:var(--ace-btn-border-style,solid);outline-color:var(--ace-btn-color,var(--color-base-content));--tw-prose-links:var(--ace-btn-fg);background-image:none, var(--ace-fx-noise);background-size:auto, calc(var(--noise,0) * 100%);text-shadow:0 .5px oklch(100% 0 0 / calc(var(--depth) * .15));box-shadow:var(--ace-btn-inset) inset, var(--ace-btn-shadow)}:where(.primary-button):is([type=checkbox],[type=radio]){appearance:none}:where(.primary-button):is([type=checkbox],[type=radio])[aria-label]:after{--tw-content:attr(aria-label);content:var(--tw-content)}:where(.primary-button):where(:checked:not(.ace-filter [type=radio]:where(.primary-button))){--ace-btn-color:var(--color-primary);--ace-btn-fg:var(--color-primary-content)}@media (pointer:coarse){}@media (pointer:coarse){}.ace-alert:has(>:nth-child(2)):not(:has(>:nth-child(3),>:is(svg,img,i))):has(>:last-child:is(button,:where(.primary-button),[class*=btn]),>:last-child>:is(button,:where(.primary-button),[class*=btn])){grid-template-columns:minmax(auto,1fr) auto}}.prose :where(a:where(.primary-button):not(.ace-btn-link)):not(:where([class~=not-prose],[class~=not-prose] *)){text-decoration-line:none}@layer daisyui.l1{@media (hover:hover){:where(.primary-button):hover{--ace-btn-bg:var(--ace-btn-color,var(--color-base-200))}@supports (color:color-mix(in lab, red, red)){:where(.primary-button):hover{--ace-btn-bg:color-mix(in oklab, var(--ace-btn-color,var(--color-base-200)), #000 7%)}}:where(.primary-button):hover{color:var(--ace-btn-fg);--ace-btn-border:var(--ace-btn-bg)}@supports (color:color-mix(in lab, red, red)){:where(.primary-button):hover{--ace-btn-border:color-mix(in oklab, var(--ace-btn-bg), #000 calc(var(--depth) * 5%))}}:where(.primary-button):hover{--ace-btn-border-style:solid;--ace-btn-inset:0 .5px 0 .5px oklch(100% 0 0 / calc(var(--depth) * 6%));--ace-btn-shadow:0 3px 2px -2px var(--ace-btn-bg), 0 4px 3px -2px var(--ace-btn-bg)}@supports (color:color-mix(in lab, red, red)){:where(.primary-button):hover{--ace-btn-shadow:0 3px 2px -2px color-mix(in oklab, var(--ace-btn-bg) calc(var(--depth) * 30%), #0000), 0 4px 3px -2px color-mix(in oklab, var(--ace-btn-bg) calc(var(--depth) * 30%), #0000)}}}:where(.primary-button):active:not(.ace-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=""])){--ace-btn-bg:var(--ace-btn-color,var(--color-base-200));translate:0 .5px}@supports (color:color-mix(in lab, red, red)){:where(.primary-button):active:not(.ace-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=""])){--ace-btn-bg:color-mix(in oklab, var(--ace-btn-color,var(--color-base-200)), #000 5%)}}:where(.primary-button):active:not(.ace-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=""])){color:var(--ace-btn-fg,var(--color-base-content));--ace-btn-border:var(--ace-btn-color,var(--color-base-200))}@supports (color:color-mix(in lab, red, red)){:where(.primary-button):active:not(.ace-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=""])){--ace-btn-border:color-mix(in oklab, var(--ace-btn-color,var(--color-base-200)), #000 7%)}}:where(.primary-button):active:not(.ace-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=""])){--ace-btn-border-style:solid;--ace-btn-inset:0 0 0 0 oklch(0% 0 0/0);--ace-btn-shadow:0 0 0 0 oklch(0% 0 0/0)}:where(.primary-button):where(:checked:not(.ace-filter [type=radio]:where(.primary-button)),:not([type=radio],[type=checkbox]):focus-visible){--ace-btn-bg:var(--ace-btn-color,var(--color-base-200));color:var(--ace-btn-fg,var(--color-base-content));--ace-btn-border:var(--ace-btn-bg)}@supports (color:color-mix(in lab, red, red)){:where(.primary-button):where(:checked:not(.ace-filter [type=radio]:where(.primary-button)),:not([type=radio],[type=checkbox]):focus-visible){--ace-btn-border:color-mix(in oklab, var(--ace-btn-bg), #000 calc(var(--depth) * 5%))}}:where(.primary-button):where(:checked:not(.ace-filter [type=radio]:where(.primary-button)),:not([type=radio],[type=checkbox]):focus-visible){--ace-btn-border-style:solid;--ace-btn-inset:0 .5px 0 .5px oklch(100% 0 0 / calc(var(--depth) * 6%));--ace-btn-shadow:0 3px 2px -2px var(--ace-btn-bg), 0 4px 3px -2px var(--ace-btn-bg)}@supports (color:color-mix(in lab, red, red)){:where(.primary-button):where(:checked:not(.ace-filter [type=radio]:where(.primary-button)),:not([type=radio],[type=checkbox]):focus-visible){--ace-btn-shadow:0 3px 2px -2px color-mix(in oklab, var(--ace-btn-bg) calc(var(--depth) * 30%), #0000), 0 4px 3px -2px color-mix(in oklab, var(--ace-btn-bg) calc(var(--depth) * 30%), #0000)}}:where(.primary-button):where(:checked:not(.ace-filter [type=radio]:where(.primary-button)),:not([type=radio],[type=checkbox]):focus-visible){isolation:isolate}:where(.primary-button):focus-visible,:where(.primary-button):has(:focus-visible){isolation:isolate;outline-width:2px;outline-style:solid}}@layer daisyui.l1.l2{:where(.primary-button):is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=""])){--ace-btn-bg:var(--ace-btn-color,var(--color-base-200))}@supports (color:color-mix(in lab, red, red)){:where(.primary-button):is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=""])){--ace-btn-bg:color-mix(in oklab, var(--ace-btn-color,var(--color-base-200)), #000 5%)}}:where(.primary-button):is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=""])){color:var(--ace-btn-fg,var(--color-base-content));--ace-btn-border:var(--ace-btn-color,var(--color-base-200))}@supports (color:color-mix(in lab, red, red)){:where(.primary-button):is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=""])){--ace-btn-border:color-mix(in oklab, var(--ace-btn-color,var(--color-base-200)), #000 7%)}}:where(.primary-button):is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=""])){--ace-btn-border-style:solid;--ace-btn-inset:0 0 0 0 oklch(0% 0 0/0);--ace-btn-shadow:0 0 0 0 oklch(0% 0 0/0);isolation:isolate}:where(.primary-button){--ace-btn-color:var(--color-primary);--ace-btn-fg:var(--color-primary-content);--ace-btn-soft-bg:initial}}@layer daisyui{:where(.primary-button):is(.ace-btn-disabled,:disabled,[disabled],[aria-disabled=true]){pointer-events:none;color:var(--color-base-content)}@supports (color:color-mix(in lab, red, red)){:where(.primary-button):is(.ace-btn-disabled,:disabled,[disabled],[aria-disabled=true]){color:color-mix(in oklch, var(--color-base-content) 20%, #0000)}}:where(.primary-button):is(.ace-btn-disabled,:disabled,[disabled],[aria-disabled=true]){--ace-btn-bg:#0000;--ace-btn-border:#0000;--ace-btn-inset:0 0 0 0 oklch(0% 0 0/0);--ace-btn-shadow:0 0 0 0 oklch(0% 0 0/0);background-image:none}:where(.primary-button):is(.ace-btn-disabled,:disabled,[disabled],[aria-disabled=true]):not(.ace-btn-link,.ace-btn-ghost){background-color:var(--color-base-content)}@supports (color:color-mix(in lab, red, red)){:where(.primary-button):is(.ace-btn-disabled,:disabled,[disabled],[aria-disabled=true]):not(.ace-btn-link,.ace-btn-ghost){background-color:color-mix(in oklab, var(--color-base-content) 10%, transparent)}}@media (forced-colors:active){:where(.primary-button):is(.ace-btn-disabled,:disabled,[disabled],[aria-disabled=true]){color:graytext;border-color:graytext}}}}
+/* Global typography, focus and form interaction shared by all surfaces. */
+:root {
+  --ace-brand: #0656d9;
+  --ace-ink: #20252b;
+  --ace-paper: #fff;
+  --ace-sans: "Noto Sans JP Variable", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  --ace-radius: 0.625rem;
+  --ace-target: 44px;
+  --ace-speed: 160ms;
+  --ace-focus: #0341a8;
+}
+html body { font-family: var(--ace-sans); }
+:where(button, input, select, textarea) { font-family: inherit; }
+:where(h1, h2, h3) { text-wrap: balance; }
+:where(button, a[href], input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ace-focus);
+  outline-offset: 3px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ace-focus: #538dea; }
+}
+@media (forced-colors: active) {
+  :root { --ace-focus: Highlight; }
+}
+:is(:where(.primary-button), .ace-input, .ace-select, .ace-textarea, .ace-badge, .ace-alert) {
+  --color-primary: var(--ace-brand);
+  --color-primary-content: white;
+  --color-base-100: var(--ace-paper);
+  --color-base-200: #eef4fc;
+  --color-base-content: var(--ace-ink);
+  --color-neutral: var(--ace-ink);
+  --color-neutral-content: var(--ace-paper);
+  --radius-field: var(--ace-radius);
+  --radius-selector: 0.5rem;
+  --radius-box: 1rem;
+  --size-field: 0.275rem;
+  --size-selector: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  box-sizing: border-box;
+  border-style: solid;
+  font-family: var(--ace-sans);
+  max-width: 100%;
+}
+:is(:where(.primary-button), .ace-input, .ace-select, .ace-textarea) {
+  min-height: var(--ace-target);
+  font-size: 1rem;
+  transition-duration: var(--ace-speed);
+}
+:where(.primary-button) { white-space: normal; height: auto; padding-block: 0.5rem; }
+:where(.primary-button) { --ace-btn-color: var(--ace-brand); }
+:is(:where(.primary-button), .ace-input, .ace-select, .ace-textarea):focus-visible {
+  outline: 2px solid var(--ace-focus);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(:where(.primary-button), .ace-input, .ace-select, .ace-textarea) { transition: none; animation: none; }
+}
+@media (prefers-color-scheme: dark) {
+  :where([data-ace-theme="auto"]) :is(:where(.primary-button), .ace-input, .ace-select, .ace-textarea, .ace-badge, .ace-alert) {
+    --color-base-100: #172236;
+    --color-base-200: #25334b;
+    --color-base-content: #f7faff;
+  }
+}
+/* Acecore navigation, forms, messages, menus and dialogs. */
+:root {
+  --ace-ui-version: "0.2.0";
+  --ace-line: #8594aa;
+  --ace-surface: #fff;
+  --ace-content: #172236;
+  --ace-muted: #495a73;
+  --ace-active: #e8f0ff;
+  --ace-active-ink: #0341a8;
+  --ace-danger: #b42318;
+  --ace-danger-bg: #fff2ef;
+  --ace-dialog-radius: 1rem;
+  --ace-dialog-shadow: 0 22px 72px rgb(7 31 62 / 22%);
+  --ace-overlay: rgb(7 23 47 / 56%);
+  --ace-gap: 0.75rem;
+  --ace-easing: cubic-bezier(.2,0,0,1);
+}
+:root[data-theme="dark"], html.dark, [data-ace-theme="dark"] {
+  --ace-line: #94a3b8;
+  --ace-surface: #182538;
+  --ace-content: #f1f5fc;
+  --ace-muted: #c2ccdb;
+  --ace-active: #183866;
+  --ace-active-ink: #bbd6ff;
+  --ace-danger: #ffb3ae;
+  --ace-danger-bg: #471f24;
+  --ace-focus: #99c3ff;
+}
+@media screen {
+  html body :is(.site-header, .group-header, .app-header, .portal-header, .account-header, .auth-page-header, .navbar, [role="banner"]) {
+    font-family: var(--ace-sans);
+    border-block-end: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  }
+  html body :is(.site-brand, .brand-logo, .brand-lockup, .group-header .brand, .header-logo) img {
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  html body :is(header nav, .site-nav, .primary-nav, .portal-tabs, .admin-nav, .header-nav, .site-links, .side-navigation, [role="navigation"], [role="tablist"], .mobile-menu, #mobile-menu, #mobile-navigation)
+  :is(a[href],button,[role="tab"]):not([hidden]):not(.brand,.site-brand,.brand-lockup,.header-cta,.logo,.nav-logo,.navbar-brand,.mobile-menu__cta) {
+    box-sizing: border-box;
+    min-block-size: var(--ace-target);
+    font-family: var(--ace-sans);
+    font-weight: 600;
+    border-radius: var(--ace-radius);
+    text-underline-offset: .25em;
+    transition: background-color var(--ace-speed) var(--ace-easing), color var(--ace-speed) var(--ace-easing);
+  }
+  :where(header,nav,[role="navigation"],[role="tablist"]) :is(a[href],button,[role="tab"]):is([aria-current="page"],[aria-current="location"],[aria-selected="true"]),
+  html body :is(nav,[role="navigation"],[role="tablist"]) :is(a[href],button,[role="tab"]):is([aria-current="page"],[aria-current="location"],[aria-selected="true"]) {
+    color: var(--ace-active-ink);
+    background-color: var(--ace-active);
+    text-decoration: underline 2px;
+    text-underline-offset: .3em;
+    font-weight: 700;
+  }
+  html body :is(header,.app-header) :is(summary,button[aria-expanded],button[aria-controls]) {
+    min-block-size: var(--ace-target);
+    min-inline-size: var(--ace-target);
+    border-radius: var(--ace-radius);
+  }
+  html body :is(.breadcrumbs,.breadcrumb,[aria-label="パンくず"]) a {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  html body :is(form,fieldset,[role="search"],[role="group"]) :is(label,legend) {
+    font-family: var(--ace-sans);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  html body :is(form,fieldset) label:has(+ :is(input,select,textarea)), html body legend {
+    font-weight: 600;
+  }
+  html body :is(input:not([type]),input:is([type="text"],[type="email"],[type="url"],[type="search"],[type="password"],[type="tel"],[type="number"],[type="date"],[type="datetime-local"],[type="time"],[type="month"]),textarea,select):where(:not([hidden],.sr-only,.visually-hidden,[aria-hidden="true"],.MuiInputBase-input,.MuiSelect-nativeInput,[role="combobox"][aria-autocomplete="list"])) {
+    font-family: var(--ace-sans);
+    font-size: max(1rem, 16px);
+    line-height: 1.5;
+    box-sizing: border-box;
+    min-block-size: var(--ace-target);
+    max-inline-size: 100%;
+    border: 1px solid var(--ace-line);
+    border-radius: var(--ace-radius);
+    padding-block: .53rem;
+    color: var(--ace-content);
+    background-color: var(--ace-surface);
+    caret-color: currentColor;
+    transition: border-color var(--ace-speed) var(--ace-easing), box-shadow var(--ace-speed) var(--ace-easing);
+  }
+  :where(input,textarea,select) { padding-inline-start: .75rem; }
+  html body :is(input, textarea)::placeholder {
+    color: var(--ace-muted);
+    opacity: 1;
+  }
+  html body :is(input[type="checkbox"], input[type="radio"],input[type="range"],progress) {
+    accent-color: var(--ace-brand);
+  }
+  html body :is(input,textarea,select):is([aria-invalid="true"],:user-invalid):not(:disabled) {
+    border-color: var(--ace-danger);
+    box-shadow: inset 0 0 0 1px var(--ace-danger);
+  }
+  html body :is(input,textarea,select):is(:read-only:not(select),:disabled):not([type="checkbox"],[type="radio"],[type="range"],[type="hidden"],[type="file"],[type="color"],[type="submit"],[type="button"],[type="reset"]) {
+    background-color: color-mix(in srgb, var(--ace-surface) 92%, var(--ace-content));
+  }
+  html body :is(button,input,select,textarea):disabled { cursor: not-allowed; }
+  html body :is(button,[type="submit"])[aria-busy="true"] { cursor: progress; }
+  html body :is(form,dialog,[role="dialog"]) :is(button[type="submit"],input[type="submit"],.button-primary,.btn-primary):not(.btn-small,.btn-sm,.ac-chat__send,[hidden]) {
+    min-block-size: var(--ace-target);
+    font-family: var(--ace-sans);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  html body :is(form,[role="dialog"],dialog) :is(.field-error,.form-error,.error-message,[data-ace-error]):not(:empty) {
+    color: var(--ace-danger);
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  html body :is(dialog:not(#search-dialog, .search-dialog, [aria-modal="false"]),.modal-content,.portal-dialog,.order-dialog,.registration-popover,.search-modal-panel,.search-dialog__surface,.MuiDialog-paper,[data-ace-dialog],#search-dialog>div>div:first-child) {
+    box-sizing: border-box;
+    max-inline-size: calc(100vw - 2rem);
+    max-block-size: calc(100dvh - 2rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: var(--ace-content);
+    background-color: var(--ace-surface);
+    font-family: var(--ace-sans);
+    border: 1px solid color-mix(in srgb,var(--ace-line) 45%,transparent);
+    border-radius: var(--ace-dialog-radius);
+    box-shadow: var(--ace-dialog-shadow);
+  }
+  html body dialog::backdrop { background: var(--ace-overlay); }
+  html body :is(.portal-backdrop,.search-modal-backdrop,.order-dialog-backdrop) { background-color: var(--ace-overlay); }
+  html body :is(dialog,[role="dialog"],.modal-content) :is(h1,h2,h3) {
+    font-family: var(--ace-sans);
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  html body :is(.modal-actions,.dialog-actions,.portal-dialog-actions,.form-actions,.portal-form-actions) {
+    flex-wrap: wrap;
+    gap: var(--ace-gap);
+  }
+  html body :is([role="dialog"],dialog) :is([data-search-close],.close-button,.dialog-close,button[aria-label*="閉じ"],button[aria-label*="Close"]):not(.search-modal-backdrop) {
+    min-block-size: var(--ace-target);
+    min-inline-size: var(--ace-target);
+    border-radius: var(--ace-radius);
+  }
+  #root :is([role="button"],[role="tab"]):not([aria-hidden="true"]) {
+    font-family: var(--ace-sans);
+    border-radius: var(--ace-radius);
+  }
+  html body :is(table, .card, [role=status], [role=alert]) { font-family: var(--ace-sans); }
+  html body :is(th, [role="columnheader"]) { font-weight: 600; text-align: start; }
+  html body :is(button, a[href], input, select, textarea, summary, [role="button"], [role="tab"], [tabindex]):focus-visible {
+    outline: 2px solid var(--ace-focus);
+    outline-offset: 3px;
+    scroll-margin-block: 5rem 1rem;
+  }
+}
+@media (hover:hover) {
+  html body :is(header nav, .portal-tabs, .admin-nav, .header-nav, .side-navigation, [role="navigation"]) a[href]:not([aria-current],.brand,.site-brand,.header-cta,.logo):hover {
+    text-decoration: underline;
+    text-underline-offset: .3em;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body :is(nav a,button,input,select,textarea,summary,dialog,[role="dialog"],[role="tab"]) {
+    transition-duration: 0s;
+    animation-duration: .01ms;
+    scroll-behavior: auto;
+  }
+}
+@media (forced-colors: active) {
+  html body :focus-visible { outline-color: Highlight; }
+  html body :is(input,textarea,select)[aria-invalid="true"] { border-style: double; }
+}

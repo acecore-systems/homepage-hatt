@@ -1,3 +1,4 @@
+@import './ace-ui.generated.css';
 /* Tailwind v4 is the only CSS compiler for this site. Preflight is intentionally
  * omitted: the established reset and page defaults below are the compatibility
  * baseline, so introducing a second reset would change published UI surfaces. */
@@ -11,9 +12,7 @@
 @plugin "@iconify/tailwind4";
 
 @theme {
-  --font-sans:
-    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans',
-    'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
+  --font-sans: var(--ace-sans);
   --color-ink-50: #f7f8fb;
   --color-ink-100: #e7ebf2;
   --color-ink-300: #a8b0bf;
