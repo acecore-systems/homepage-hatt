@@ -7,7 +7,7 @@
     "predev": "node scripts/write-shop-runtime-catalog.mjs",
     "dev": "astro dev",
     "prebuild": "node scripts/write-shop-runtime-catalog.mjs",
-    "build": "npm run test:turnstile && astro build && node scripts/audit-image-alts.mjs && pagefind --site dist",
+    "build": "npm run test:turnstile && astro build && node scripts/audit-image-alts.mjs && pagefind --site dist && node scripts/ace-fonts.generated.mjs",
     "audit:image-alts": "node scripts/audit-image-alts.mjs",
     "preview": "astro preview",
     "sync:external": "node scripts/sync-external-feeds.mjs",
