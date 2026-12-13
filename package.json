@@ -73,6 +73,9 @@
       "css-select@6.0.0": {
         "css-what": "8.1.0"
       }
+    },
+    "miniflare": {
+      "ws": "8.23.1"
     }
   },
   "engines": {
