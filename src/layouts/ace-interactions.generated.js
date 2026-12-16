@@ -1,6 +1,6 @@
-// Acecore 0.2.0 — preserve the application's open, cancel and submit handlers.
+// Acecore 0.2.1 — preserve the application's open, cancel and submit handlers.
 if (typeof document !== "undefined" && !document.documentElement.hasAttribute("data-ace-interactions")) {
-  document.documentElement.setAttribute("data-ace-interactions", "0.2.0");
+  document.documentElement.setAttribute("data-ace-interactions", "0.2.1");
   const modalSelector = '[role="dialog"][aria-modal="true"]:not(dialog),[role="alertdialog"][aria-modal="true"]:not(dialog)';
   const visible = el => el instanceof HTMLElement && el.getClientRects().length && !el.closest('[hidden],[inert],[aria-hidden="true"]') && getComputedStyle(el).visibility === 'visible';
   const focusable = el => [...el.querySelectorAll("button, a[href], input, select, textarea, [tabindex], summary, [contenteditable=true]")]

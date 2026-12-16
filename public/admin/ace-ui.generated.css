@@ -1,4 +1,4 @@
-/*! UI Base 0.2.0 | generated | do not edit */
+/*! UI Base 0.2.1 | generated | do not edit */
 @import "/ace-fonts/index.css";
 /*!
 MIT License
@@ -98,7 +98,18 @@ html body { font-family: var(--ace-sans); }
   transition-duration: var(--ace-speed);
 }
 :where(.cms-ai-panel button[type="submit"]) { white-space: normal; height: auto; padding-block: 0.5rem; }
+:where(a:where(.cms-ai-panel button[type="submit"])) { text-decoration: none; }
 :where(.cms-ai-panel button[type="submit"]) { --ace-btn-color: var(--ace-brand); }
+.ace-muted-disabled:disabled { color: var(--ace-muted); }
+.ace-input-code {
+  text-align: center;
+  font-family: ui-monospace, Consolas, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+@media (forced-colors: none) {
+  .ace-focus-on-dark { --ace-focus: #bbd6ff; }
+}
 :is(:where(.cms-ai-panel button[type="submit"]), .ace-input, .ace-select, .ace-textarea):focus-visible {
   outline: 2px solid var(--ace-focus);
   outline-offset: 3px;
@@ -113,9 +124,16 @@ html body { font-family: var(--ace-sans); }
     --color-base-content: #f7faff;
   }
 }
+:where(.ace-dark-controls) { color-scheme: light; }
+:where(.ace-dark-controls[data-ace-theme="dark"]) { color-scheme: dark; }
+:where(.ace-dark-controls[data-ace-theme="dark"]) :is(:where(.cms-ai-panel button[type="submit"]), .ace-input, .ace-select, .ace-textarea, .ace-badge, .ace-alert) {
+  --color-base-100: #172236;
+  --color-base-200: #25334b;
+  --color-base-content: #f7faff;
+}
 /* Acecore navigation, forms, messages, menus and dialogs. */
 :root {
-  --ace-ui-version: "0.2.0";
+  --ace-ui-version: "0.2.1";
   --ace-line: #8594aa;
   --ace-surface: #fff;
   --ace-content: #172236;
@@ -141,6 +159,40 @@ html body { font-family: var(--ace-sans); }
   --ace-danger-bg: #471f24;
   --ace-focus: #99c3ff;
 }
+.ace-badge-status {
+  min-height: 1.75rem;
+  font-weight: 600;
+  background: var(--ace-surface);
+  color: var(--ace-muted);
+  border-color: var(--ace-line);
+}
+.ace-badge-active { background: var(--ace-active); color: var(--ace-active-ink); border-color: var(--ace-active-ink); }
+.ace-badge-error { background: var(--ace-danger-bg); color: var(--ace-danger); border-color: var(--ace-danger); }
+.ace-alert-banner {
+  --ace-banner-ink: var(--ace-active-ink);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-auto-flow: row;
+  align-items: start;
+  gap: .25rem 1rem;
+  background: var(--ace-active);
+  color: var(--ace-content);
+  border: 0;
+  border-inline-start: var(--radius-box, 1rem) solid color-mix(in srgb, var(--ace-banner-ink) 80%, #000);
+}
+.ace-alert-banner strong { color: var(--ace-banner-ink); }
+.ace-alert-banner p { font-size: .875rem; margin-block: .15rem 0; }
+.ace-alert-banner-error { --ace-banner-ink: var(--ace-danger); background: var(--ace-danger-bg); }
+.ace-field-error {
+  color: var(--ace-danger);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ace-field-error:empty { display: none; }
+@media (max-width: 39rem) {
+  .ace-alert-banner { grid-template-columns: minmax(0, 1fr); }
+}
 @media screen {
   html body :is(.site-header, .group-header, .app-header, .portal-header, .account-header, .auth-page-header, .navbar, [role="banner"]) {
     font-family: var(--ace-sans);
@@ -155,23 +207,51 @@ html body { font-family: var(--ace-sans); }
     box-sizing: border-box;
     min-block-size: var(--ace-target);
     font-family: var(--ace-sans);
-    font-weight: 600;
-    border-radius: var(--ace-radius);
+    font-weight: var(--ace-nav-weight, 600);
+    border-radius: var(--ace-nav-radius, var(--ace-radius));
     text-underline-offset: .25em;
-    transition: background-color var(--ace-speed) var(--ace-easing), color var(--ace-speed) var(--ace-easing);
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color var(--ace-speed) var(--ace-easing), color var(--ace-speed) var(--ace-easing);
+    }
   }
   :where(header,nav,[role="navigation"],[role="tablist"]) :is(a[href],button,[role="tab"]):is([aria-current="page"],[aria-current="location"],[aria-selected="true"]),
-  html body :is(nav,[role="navigation"],[role="tablist"]) :is(a[href],button,[role="tab"]):is([aria-current="page"],[aria-current="location"],[aria-selected="true"]) {
+  html body :is(nav,[role="navigation"],[role="tablist"],.ace-nav-bar) :is(a[href],button,[role="tab"]):is([aria-current="page"],[aria-current="location"],[aria-selected="true"]),
+  html body :is(nav,[role="navigation"],.ace-nav-bar) details:has(:is(a[href],button,[role="tab"]):is([aria-current="page"],[aria-current="location"],[aria-selected="true"])) > summary {
     color: var(--ace-active-ink);
     background-color: var(--ace-active);
-    text-decoration: underline 2px;
-    text-underline-offset: .3em;
-    font-weight: 700;
+    text-decoration: none;
+    --ace-nav-weight: 700;
+    font-weight: var(--ace-nav-weight);
+  }
+  .ace-nav-bar > :is(a[href],button,[role="tab"]),
+  .ace-nav-bar > details :is(a[href],button,[role="tab"]),
+  .ace-nav-bar > details > summary {
+    --ace-nav-radius: 0px;
+    border-radius: var(--ace-nav-radius);
+  }
+  html body .ace-nav-bar > :is(a[href],button,[role="tab"]):is([aria-current="page"],[aria-current="location"],[aria-selected="true"]),
+  html body .ace-nav-bar > details:has(:is(a[href],button,[role="tab"]):is([aria-current="page"],[aria-current="location"],[aria-selected="true"])) > summary {
+    background-color: transparent;
+    box-shadow: inset 0 -3px 0 var(--ace-brand);
+  }
+  :where(.ace-nav-control) {
+    min-block-size: var(--ace-target);
+    color: var(--ace-muted);
+    background: transparent;
+    border: 0;
+    border-radius: var(--ace-radius);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  :where(.ace-nav-control:hover, details[open] > summary.ace-nav-control) {
+    color: var(--ace-content);
+    background: var(--ace-active);
   }
   html body :is(header,.app-header) :is(summary,button[aria-expanded],button[aria-controls]) {
     min-block-size: var(--ace-target);
     min-inline-size: var(--ace-target);
-    border-radius: var(--ace-radius);
+    border-radius: var(--ace-nav-radius, var(--ace-radius));
   }
   html body :is(.breadcrumbs,.breadcrumb,[aria-label="パンくず"]) a {
     text-decoration: underline;
@@ -272,7 +352,7 @@ html body { font-family: var(--ace-sans); }
   }
 }
 @media (hover:hover) {
-  html body :is(header nav, .portal-tabs, .admin-nav, .header-nav, .side-navigation, [role="navigation"]) a[href]:not([aria-current],.brand,.site-brand,.header-cta,.logo):hover {
+  html body :is(header nav, .portal-tabs, .admin-nav, .header-nav, .side-navigation, [role="navigation"]) a[href]:not([aria-current],[aria-selected="true"],.brand,.site-brand,.header-cta,.logo):hover {
     text-decoration: underline;
     text-underline-offset: .3em;
   }
