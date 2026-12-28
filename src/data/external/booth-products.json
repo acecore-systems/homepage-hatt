@@ -6,7 +6,7 @@
     "アバター": "https://vetumheberehama.booth.pm/item_lists/r1LT6q2w",
     "ギミック": "https://vetumheberehama.booth.pm/item_lists/nZ6TXKVK"
   },
-  "syncedAt": "2026-12-12T17:30:00.806Z",
+  "syncedAt": "2026-12-28T03:52:04.133Z",
   "products": [
     {
       "id": "8087659",
@@ -203,6 +203,25 @@
         "https://booth.pximg.net/b431f483-d8d1-462e-907c-f5f6a0085b12/i/9073055/6021ee61-5bd4-4916-91d2-7edd27c27e89_base_resized.jpg",
         "https://booth.pximg.net/b431f483-d8d1-462e-907c-f5f6a0085b12/i/9073055/7baddc90-26f1-4c3d-97d2-fb0cc13fd3c6_base_resized.jpg",
         "https://booth.pximg.net/b431f483-d8d1-462e-907c-f5f6a0085b12/i/9073055/b173e99a-27c2-46ee-b593-c8e14c4a55de_base_resized.jpg"
+      ],
+      "availability": "in_stock"
+    },
+    {
+      "id": "9497809",
+      "title": "ハンガーフェイスオリジナル3Dモデル【千和】",
+      "category": "アバター",
+      "price": 6000,
+      "priceLabel": "¥6,000",
+      "url": "https://vetumheberehama.booth.pm/items/9497809",
+      "image": "https://booth.pximg.net/c/620x620/b431f483-d8d1-462e-907c-f5f6a0085b12/i/9497809/81d297e5-ca57-4493-94b9-84d1bb277341_base_resized.jpg",
+      "images": [
+        "https://booth.pximg.net/c/620x620/b431f483-d8d1-462e-907c-f5f6a0085b12/i/9497809/81d297e5-ca57-4493-94b9-84d1bb277341_base_resized.jpg",
+        "https://booth.pximg.net/b431f483-d8d1-462e-907c-f5f6a0085b12/i/9497809/b036c1f0-9048-4547-9b75-ee8a18e34ddd_base_resized.jpg",
+        "https://booth.pximg.net/b431f483-d8d1-462e-907c-f5f6a0085b12/i/9497809/41ece468-dfd2-41b3-b61e-a92988921bc2_base_resized.jpg",
+        "https://booth.pximg.net/b431f483-d8d1-462e-907c-f5f6a0085b12/i/9497809/079eb327-58a1-4e60-8f96-54f8e03a4fc5_base_resized.jpg",
+        "https://booth.pximg.net/b431f483-d8d1-462e-907c-f5f6a0085b12/i/9497809/a0b65941-a46f-4e4e-a1f6-da56d780426e_base_resized.jpg",
+        "https://booth.pximg.net/b431f483-d8d1-462e-907c-f5f6a0085b12/i/9497809/a39e1fef-cc7c-41ee-9974-bc5f78467995_base_resized.jpg",
+        "https://booth.pximg.net/b431f483-d8d1-462e-907c-f5f6a0085b12/i/9497809/cfdd6ab3-da8d-4713-8de6-b7e0d78ce95a_base_resized.jpg"
       ],
       "availability": "in_stock"
     },
